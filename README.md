@@ -8,7 +8,7 @@
 
 ## Executive Summary
 
-Proposals regularly urge BSV to hard-fork away from `CW-144` (live since November 2017) and revert to Satoshi Nakamoto's original 2,016-block Difficulty Adjustment Algorithm (DAA). Alternative reactive filters such as `ASERT` or `LWMA` do not warrant serious debate here: even where a filter like `ASERT` trims `CW-144`'s 144-block echo (as seen on BCH since November 2020), they import altcoin hard-fork churn to tune a minority chain, break every SPV client, and add zero Proof-of-Work. **Reverting to Satoshi's 2,016-block retarget on a minority SHA-256d chain is a stability inversion**—trading nine years of proven liveness for multi-week stall risk, flag-day SPV breakage, and lost “set in stone” credibility with zero Proof-of-Work gain.
+Proposals regularly urge BSV to hard-fork away from `CW-144` (live since November 2017) and revert to Satoshi Nakamoto's original 2,016-block Difficulty Adjustment Algorithm (DAA). **Reverting to Satoshi's 2,016-block retarget on a minority SHA-256d chain is a stability inversion**—trading nine years of proven liveness for multi-week stall risk, flag-day SPV breakage, and lost “set in stone” credibility with zero Proof-of-Work gain.
 
 | Dimension | Keep `CW-144` Locked | Hard-Fork to 2,016-Block Retarget |
 |---|---|---|

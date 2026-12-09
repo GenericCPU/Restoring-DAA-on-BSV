@@ -10,7 +10,7 @@
 
 ## Abstract
 
-Proposals regularly urge BSV to hard-fork away from its 144-block Difficulty Adjustment Algorithm (`CW-144`, live since November 2017) and revert to Satoshi Nakamoto's original 2,016-block retarget. Alternative reactive filters such as `ASERT` or `LWMA` do not warrant serious debate here: even where a filter like `ASERT` trims `CW-144`'s 144-block echo (as seen on BCH since November 2020), they import altcoin hard-fork churn to tune a minority chain, break every SPV client, and add zero Proof-of-Work. The only recurring proposal grounded in Bitcoin's original design is reverting to 2,016 blocks—and on a minority SHA-256d chain, **reverting to 2,016 blocks is a stability inversion**.
+Proposals regularly urge BSV to hard-fork away from its 144-block Difficulty Adjustment Algorithm (`CW-144`, live since November 2017) and revert to Satoshi Nakamoto's original 2,016-block retarget. On a minority SHA-256d chain, **reverting to 2,016 blocks is a stability inversion**.
 
 Satoshi built the 2,016-block retarget for one dominant SHA-256d chain, not a `<1%` minority fork sharing ASICs with a 100x larger competitor. Re-imposing it today trades nine years of proven liveness for multi-week stall risk, boom-and-bust difficulty gaming, flag-day SPV breakage, exchange freezes, and the loss of BSV's “set in stone” credibility—while adding zero hashpower. Live 51% reorg risk closes operationally only once sustained instantaneous SHA-256d hashrate exceeds 50%, and the competing chain's structural ASIC and chainwork overhang ends only at **the cryptographic flippening** (`W_BSV > W_BTC`).
 
