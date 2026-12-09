@@ -1,4 +1,4 @@
-# The Function of EDAA and Its Completion Conditions
+# Retiring EDAA Now: Restoring Satoshi's 2,016-Block DAA Before Global Scale
 
 **Author:** Brandon Cryderman ([`@GenericCPU`](https://github.com/GenericCPU))  
 **Date:** December 2026  
@@ -8,37 +8,33 @@
 
 ## Overview
 
-This repository defines the exact consensus function of BSV's Difficulty Adjustment Algorithm—commonly referred to as **EDAA** (the post-2017 minority-survival regime initiated by `EDA` and stabilized at block `504,031` as `CW-144`)—and derives the exact thermodynamic conditions under which that function is complete.
+This repository presents the engineering case for retiring BSV's post-2017 Difficulty Adjustment Algorithm—**EDAA (`CW-144`)**—and restoring Satoshi Nakamoto's original 2,016-block retarget **now, while the ecosystem is small**, so block-header consensus is locked permanently and never has to be reopened at global scale.
 
-Under Satoshi's original 2,016-block retarget, external SHA-256d hashpower can perturb difficulty up to **`1 / s`** times baseline (clamped at `4x` per epoch, compounding up to `1 / s` across consecutive epochs), where `s = H_BSV / (H_BSV + H_ext)` is BSV's share of global SHA-256d hashpower.
+| Dimension | Retire EDAA Now (Pre-Scale) | Defer Until Post-Scale (`s >= 80%`, `W_BSV > W_BTC`) |
+|---|---|---|
+| **SPV `nBits` Blast Radius** | **Bounded:** finite set of wallets/SDKs upgraded over a 12–18 month lead window | **Intractable:** millions of deployed BRC-100 SPV wallets and hardware signers break on flag day |
+| **“Set in Stone” Credibility** | **One final lock:** closes the last temporary 2017 patch permanently | **Perpetual overhang** (or breaking “set in stone” at maximum commercial scale) |
+| **Economic DAA Risks** | **Temporary subsidy-era bridge** that collapses automatically once `F_day >> S_day` | Zero at cutover, but deferring makes the fork practically impossible |
 
-| Regime | Observable PoW State | Max External Shock (`1 / s`) | EDAA Function Status |
-|---|---|---|---|
-| **Stage 0: Minority Survival (Today)** | `s <= 25%` (`<1%` today); `W_BSV < W_BTC` | `4x` / epoch; `16x+` multi-epoch traps feasible | **Mandatory** — prevents 56-day to multi-year stalls |
-| **Stage 1: Sub-Majority** | `25% < s <= 50%`; `W_BSV < W_BTC` | `2x–4x` (28–56 day slowdowns); 51% risk open | **Active** — external majority still drives multi-week stalls |
-| **Stage 2: Operational Majority** | `50% < s < 80%` and/or `W_BSV < W_BTC` | `1.25x–2x` (17.5–28 days); live 51% risk closed | **Tapering (Incomplete)** — switching drag and chainwork overhang remain |
-| **Stage 3: Single-Chain Dominance** | **`s >= 80%` sustained AND `W_BSV > W_BTC`** | **`<= 1.25x`** (`<= 1.11x` at `s >= 90%`) | **Complete** — minority-survival role ended; removal remains optional |
+### Core Thesis
 
-### Core Conclusions
-
-1. **What EDAA does:** Preserves block-production liveness under `<50%` SHA-256d hashpower by recovering from external volatility in ~24 hours (vs. 56–224+ days), stripping the persistence multiplier from difficulty-trap attacks, and keeping confirmation cadence stable for exchanges, zero-conf merchants, Teranode, and SPV wallets.
-2. **What EDAA does not do:** It adds zero hashpower and does not close 51% reorg risk (`q > p => q_z = 1`).
-3. **Why removal is premature today (`s < 1%`):** Natural profit-switching (`4x` -> 56–112+ days) or a 2-epoch adversarial freeze (`16x`, `~18,900 BSV` net -> 224 days to 2.5–6 years under miner exodus) forces an emergency hard fork—without forcing coin price up—while immediately breaking local `nBits` validation in conforming SPV wallets.
-4. **When EDAA's function is precisely complete:** Only when **both** sustained SHA-256d dominance (`s >= 80%`, capping worst-case external difficulty shock at `<= 1.25x`) **and** the **cryptographic flippening** (`W_BSV > W_BTC`, ending the competing chain's cumulative PoW overhang) hold durably. Even then, completion is a precondition for considering retirement, not a mandate to break SPV.
+1. **Deferring a header hard fork makes it impossible:** Conforming SPV wallets validate `nBits` locally. Coordinating a flag-day header change across BSV Node, Teranode, ARC, Pulse, exchanges, and `@bsv/sdk` is tractable today with a 12–18 month lead window—and operationally impossible once millions of SPV devices and enterprise contracts are deployed.
+2. **All four economic DAA risks are block-subsidy artifacts:** Under unbounded-block fee dominance (`F_day >> S_day`), small-margin profit-switching swarms (`F_day / H_total` dilutes immediately), `0.25x` boom-bust cycling (zero discount), difficulty-driven miner revenue collapse (`(1/M) × M = 1`), and break-even `4x` traps (75%–94% pure net loss on Epoch 1) all disappear automatically with zero further protocol changes.
+3. **Bridge the subsidy era deliberately:** While subsidies still dominate today (`S_day >> F_day`, `s < 1%`), operators must openly manage interim `4x`/`16x` liveness exposure through long-lead client upgrades, committed baseline hashpower that does not capitulate in a 56-day trough, and rapid fee-volume growth via Teranode—paying a bounded one-time transition cost now so consensus never changes again.
 
 ---
 
 ## Contents
 
-- [`PAPER.md`](./PAPER.md) — Full analysis of EDAA's consensus function, minority-chain mechanics, and exact completion criteria.
+- [`PAPER.md`](./PAPER.md) — Full analysis of the irreversibility asymmetry, subsidy-vs-fee DAA mechanics, bridge risk accounting, and transition playbook.
 - [`LICENSE`](./LICENSE) — CC BY 4.0 International.
 
 ## Citation
 
 ```bibtex
-@misc{cryderman2026edaacompletion,
+@misc{cryderman2026retiringedaa,
   author = {Brandon Cryderman},
-  title  = {The Function of EDAA and Its Completion Conditions},
+  title  = {Retiring EDAA Now: Restoring Satoshi's 2,016-Block DAA Before Global Scale},
   year   = {2026},
   url    = {https://github.com/GenericCPU/case-against-switching-daa}
 }
